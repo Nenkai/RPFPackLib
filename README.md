@@ -1,0 +1,25 @@
+# RPFPackLib
+
+A simple RPF handler/library/extractor for RPF9 files in C#.
+
+Provided slop-free and with readable code.
+
+All of the research has been made through static analysis only.
+
+## Usage
+
+This is a command line utility, and a library.
+
+NOTE: **No crypto keys are provided. You are to find them yourself.** Follow the instructions when launching the CLI for the first time.
+
+Then, to extract all files in a RPF file: `extract-all -i <path to rpf file>`
+
+## TODO
+
+* Figure out why the RSA signature for the header does not match.
+* Figure out how to create the RSC8 header properly for files that requires it.
+* Figure out additional file sections.
+
+## Building
+
+.NET SDK 11.0.

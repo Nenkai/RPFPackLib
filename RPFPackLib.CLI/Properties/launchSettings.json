@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "RPFPackLib.CLI": {
+      "commandName": "Project",
+      "commandLineArgs": "extract-all -i \"D:\\Xeno\\GTA6.Xbox.v1.0.2.1-CYBERLEEK\\script.rpf\""
+    }
+  }
+}
