@@ -2,7 +2,7 @@
 
 A simple RPF handler/library/extractor for RPF9 files in C#.
 
-Provided slop-free and with readable code.
+Provided entirely slop-free and with readable and researched code, unlike most if not *all* other tools/repos on github targetting RPF9 at the time of writing.
 
 All of the research has been made through static analysis only.
 
@@ -12,9 +12,7 @@ NOTE: **No crypto keys are provided. You are to find them yourself.** Follow the
 
 This is a command line utility, and a library.
 
-
-
-Then, to extract all files in a RPF file: `extract-all -i <path to rpf file>`
+To extract all files in a RPF file: `extract-all -i <path to rpf file>`
 
 ## TODO
 
