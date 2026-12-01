@@ -16,7 +16,6 @@ To extract all files in a RPF file: `extract-all -i <path to rpf file>`
 
 ## TODO
 
-* Figure out why the RSA signature for the header does not match.
 * Figure out how to create the RSC8 header properly for files that requires it.
 * Figure out additional file sections.
 
