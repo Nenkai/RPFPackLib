@@ -408,7 +408,9 @@ public class PackFile9 : IDisposable
 
         // Signature check happens before the actual entries are decrypted
         if (!VerifySignatureIfNeeded(tocStream))
-            _logger?.LogWarning("Unable to verify signature, we ignore this for now anyway until it can be debugged properly.");
+            _logger?.LogError("Header signature verification failed!");
+        else
+            _logger?.LogDebug("Header signature verified successfully.");
 
         DecryptSections(tocStream);
 
@@ -515,8 +517,7 @@ public class PackFile9 : IDisposable
     {
         if (Params.TryGetValue((int)RpfParams.Signature, out RPFParamInfo? signatureParam))
         {
-            _logger?.LogInformation("Verifying header signature...");
-
+            _logger?.LogDebug("Verifying header signature...");
             return VerifySignatureWithParam(tocStream, signatureParam);
         }
         else if (Params.TryGetValue((int)RpfParams.SignatureUnk, out signatureParam))
@@ -665,8 +666,7 @@ public class PackFile9 : IDisposable
 
         using RSA rsa = RSA.Create();
         rsa.ImportSubjectPublicKeyInfo(publicKey.Data, out _);
-
-        return rsa.VerifyHash(hash, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1);
+        return rsa.VerifyData(hash, signature, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1); // Not .VerifyHash!
     }
 
     /// <summary>
